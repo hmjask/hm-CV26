@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>CV — Hicham Choukrane</title>
+
+  <!-- Fonts (single-file HTML, external font only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#070A12;
+      --bg1:#0B1020;
+      --card: rgba(255,255,255,.07);
+      --card2: rgba(255,255,255,.10);
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.90);
+      --muted: rgba(255,255,255,.62);
+      --muted2: rgba(255,255,255,.48);
+      --shadow: 0 14px 50px rgba(0,0,0,.45);
+      --shadow2: 0 10px 35px rgba(0,0,0,.35);
+      --radius: 22px;
+      --radius2: 16px;
+      --gap: 18px;
+
+      --a0:#7C5CFF;
+      --a1:#2FE6D0;
+      --a2:#FF4FD8;
+
+      --line: linear-gradient(135deg, rgba(124,92,255,.55), rgba(47,230,208,.50), rgba(255,79,216,.50));
+      --glass: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+      --ring: 0 0 0 1px rgba(255,255,255,.14) inset;
+
+      --ease: cubic-bezier(.2,.85,.2,1);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      background:
+        radial-gradient(1100px 600px at 20% 15%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(900px 540px at 78% 25%, rgba(47,230,208,.18), transparent 60%),
+        radial-gradient(900px 650px at 55% 90%, rgba(255,79,216,.14), transparent 65%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      color:var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      overflow-x:hidden;
+    }
+
+    /* Subtle animated background blobs */
+    .bg-blobs{
+      position:fixed; inset:0; pointer-events:none; z-index:-1;
+      filter: blur(45px) saturate(120%);
+      opacity:.55;
+    }
+    .blob{
+      position:absolute;
+      width:420px; height:420px;
+      border-radius: 45% 55% 65% 35% / 50% 45% 55% 50%;
+      background: var(--line);
+      mix-blend-mode: screen;
+      animation: floaty 14s var(--ease) infinite;
+      transform: translate3d(0,0,0);
+    }
+    .blob.b1{ left:-120px; top:-120px; animation-duration: 18s; opacity:.55; }
+    .blob.b2{ right:-140px; top:120px; animation-duration: 22s; opacity:.45; }
+    .blob.b3{ left:35%; bottom:-180px; animation-duration: 26s; opacity:.40; }
+
+    @keyframes floaty{
+      0%{ transform: translate(0,0) scale(1) rotate(0deg); }
+      33%{ transform: translate(40px, 22px) scale(1.05) rotate(10deg); }
+      66%{ transform: translate(-30px, 36px) scale(0.98) rotate(-10deg); }
+      100%{ transform: translate(0,0) scale(1) rotate(0deg); }
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .wrap{
+      width:min(1120px, 92vw);
+      margin: 28px auto 60px;
+    }
+
+    /* Top bar */
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      padding: 10px 8px 18px;
+      position:sticky; top:0;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index:10;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      min-width: 220px;
+    }
+    .mark{
+      width:38px; height:38px; border-radius: 14px;
+      background: var(--line);
+      box-shadow: 0 10px 25px rgba(124,92,255,.20);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark:after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.60), transparent 55%);
+      transform: rotate(20deg);
+      opacity:.35;
+    }
+    .brand-title{
+      display:flex; flex-direction:column; line-height:1.08;
+    }
+    .brand-title strong{
+      font-weight:700; letter-spacing:.2px;
+    }
+    .brand-title span{
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    nav{
+      display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+      justify-content:center;
+    }
+    .navlink{
+      padding: 10px 12px;
+      border-radius: 14px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid transparent;
+      transition: transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+      background: rgba(255,255,255,.03);
+    }
+    .navlink:hover{
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.10);
+      color: rgba(255,255,255,.88);
+      transform: translateY(-1px);
+    }
+
+    /* Secret language button */
+    .langbtn{
+      appearance:none; border:0; cursor:pointer;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight: 800;
+      letter-spacing:.6px;
+      color: rgba(255,255,255,.92);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      box-shadow: var(--shadow2), var(--ring);
+      transition: transform .25s var(--ease), filter .25s var(--ease), background .25s var(--ease);
+      min-width: 56px;
+      text-align:center;
+      position:relative;
+      user-select:none;
+    }
+    .langbtn:hover{ transform: translateY(-1px) scale(1.02); filter: brightness(1.08); }
+    .langbtn:active{ transform: translateY(0px) scale(.99); }
+    .langbtn .spark{
+      position:absolute; inset:0; border-radius:14px;
+      background: radial-gradient(circle at 30% 20%, rgba(124,92,255,.45), transparent 45%),
+                  radial-gradient(circle at 70% 80%, rgba(47,230,208,.30), transparent 55%);
+      opacity:.55; pointer-events:none;
+      mix-blend-mode: screen;
+      animation: pulse 3.4s var(--ease) infinite;
+    }
+    @keyframes pulse{
+      0%,100%{ opacity:.50; }
+      50%{ opacity:.75; }
+    }
+
+    /* Layout */
+    .grid{
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items:start;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 980px){
+      .topbar{ position:relative; backdrop-filter:none; }
+      .grid{ grid-template-columns: 1fr; }
+      .brand{ min-width:unset; }
+      nav{ justify-content:flex-start; }
+    }
+
+    /* Cards */
+    .card{
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(600px 220px at 15% 0%, rgba(124,92,255,.18), transparent 60%),
+                  radial-gradient(500px 240px at 95% 10%, rgba(47,230,208,.14), transparent 65%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .card > *{ position:relative; }
+
+    .pad{ padding: 18px; }
+    .pad-lg{ padding: 22px; }
+
+    .hero{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .name{
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      margin:0;
+    }
+    .role{
+      margin:0;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: .25px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.84);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing:.2px;
+    }
+    .pill i{
+      width:8px; height:8px; border-radius:99px;
+      background: var(--line);
+      box-shadow: 0 0 0 3px rgba(124,92,255,.16);
+    }
+
+    .about{
+      color: rgba(255,255,255,.80);
+      line-height: 1.7;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .divider{
+      height:1px; background: rgba(255,255,255,.10);
+      margin: 16px 0;
+    }
+
+    .kv{
+      display:grid;
+      gap: 10px;
+    }
+    .kvrow{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap: 12px;
+    }
+    .k{ color: var(--muted2); font-weight: 700; font-size: 12px; letter-spacing:.2px; }
+    .v{ color: rgba(255,255,255,.88); font-weight: 700; font-size: 13px; text-align:right; }
+    .kvrow .v a{
+      color: rgba(255,255,255,.88);
+      border-bottom: 1px solid rgba(255,255,255,.14);
+      padding-bottom: 1px;
+      transition: border-color .25s var(--ease), color .25s var(--ease);
+    }
+    .kvrow .v a:hover{
+      color: white;
+      border-color: rgba(47,230,208,.55);
+    }
+
+    /* Right content */
+    .section{
+      scroll-margin-top: 24px;
+    }
+    .section-title{
+      display:flex; align-items:baseline; justify-content:space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 14px;
+      letter-spacing: .9px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.86);
+    }
+    .section-title span{
+      color: var(--muted2);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .content{
+      padding: 18px;
+      display:grid;
+      gap: 14px;
+    }
+
+    /* Experience cards */
+    .xp{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      padding: 16px;
+      transition: transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
+      position:relative;
+      overflow:hidden;
+    }
+    .xp:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(420px 170px at 0% 0%, rgba(124,92,255,.12), transparent 55%),
+                  radial-gradient(420px 170px at 110% 10%, rgba(47,230,208,.10), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .xp > *{ position:relative; }
+    .xp:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.065);
+      border-color: rgba(255,255,255,.16);
+    }
+    .xphead{
+      display:flex; align-items:flex-start; justify-content:space-between; gap: 12px;
+      margin-bottom: 10px;
+    }
+    .xptitle{
+      margin:0;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing:.15px;
+    }
+    .xpsub{
+      margin:0;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    ul.clean{
+      margin: 10px 0 0;
+      padding: 0 0 0 18px;
+      color: rgba(255,255,255,.82);
+      line-height: 1.65;
+      font-size: 13.5px;
+    }
+    ul.clean li{ margin: 6px 0; }
+
+    /* Chips */
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      font-weight: 800;
+      font-size: 12.5px;
+      color: rgba(255,255,255,.86);
+      transition: transform .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+    }
+    .chip:before{
+      content:"";
+      width:10px; height:10px; border-radius: 99px;
+      background: var(--line);
+      box-shadow: 0 0 0 3px rgba(47,230,208,.12);
+      flex:none;
+    }
+    .chip:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.065);
+      border-color: rgba(255,255,255,.16);
+    }
+
+    /* Reveal on scroll */
+    .reveal{
+      opacity:0;
+      transform: translateY(14px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.in{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* Footer mini */
+    .foot{
+      margin-top: 14px;
+      color: var(--muted2);
+      font-size: 12px;
+      font-weight: 700;
+      text-align:center;
+    }
+
+    /* RTL support */
+    html[dir="rtl"] body{
+      font-family: Cairo, Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    html[dir="rtl"] .kvrow{ flex-direction: row-reverse; }
+    html[dir="rtl"] .v{ text-align:left; }
+    html[dir="rtl"] ul.clean{ padding: 0 18px 0 0; }
+    html[dir="rtl"] .section-title{ direction:rtl; }
+    html[dir="rtl"] .xphead{ flex-direction: row-reverse; }
+    html[dir="rtl"] nav{ direction:rtl; }
+
+    /* Print */
+    @media print{
+      .topbar, .bg-blobs{ display:none !important; }
+      body{ background:white !important; color:#111 !important; }
+      .card{ box-shadow:none !important; border-color:#ddd !important; }
+      .chip, .xp{ border-color:#ddd !important; background:#f7f7f7 !important; }
+      a{ color:#111 !important; }
+      .navlink{ display:none !important; }
+    }
+
+    /* Smooth scroll */
+    html{ scroll-behavior:smooth; }
+  </style>
+</head>
+
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div class="brand-title">
+          <strong id="brandName">Hicham Choukrane</strong>
+          <span id="brandTag">Modern CV</span>
+        </div>
+      </div>
+
+      <nav aria-label="Sections">
+        <a class="navlink" href="#about" id="navAbout">About</a>
+        <a class="navlink" href="#experience" id="navExp">Experience</a>
+        <a class="navlink" href="#skills" id="navSkills">Skills</a>
+        <a class="navlink" href="#languages" id="navLangs">Languages</a>
+        <a class="navlink" href="#education" id="navEdu">Education</a>
+      </nav>
+
+      <button class="langbtn" id="langBtn" type="button" aria-label="Secret language switch">
+        <span class="spark" aria-hidden="true"></span>
+        <span id="langCode">EN</span>
+      </button>
+    </header>
+
+    <main class="grid">
+      <!-- Left column -->
+      <aside class="card reveal">
+        <div class="pad-lg hero">
+          <h1 class="name" id="name">Hicham Choukrane</h1>
+
+          <p class="role" id="roleLine">
+            <span class="pill"><i></i><span id="role">Warehouse & General Operations Assistant</span></span>
+            <span class="pill"><i></i><span id="availability">Available to work</span></span>
+          </p>
+
+          <p class="about" id="aboutText">
+            Reliable, hands-on professional with experience in warehouse logistics, goods handling, supermarket unloading/stocking,
+            green area maintenance, and drywall work. Confident with computers, electric/manual forklifts & pallet trucks, and powered garden equipment.
+          </p>
+
+          <div class="divider"></div>
+
+          <div class="kv" id="personalInfo"></div>
+        </div>
+      </aside>
+
+      <!-- Right column -->
+      <section class="card section reveal" id="about">
+        <div class="section-title">
+          <h2 id="secAbout">About</h2>
+          <span id="secAboutHint">Profile</span>
+        </div>
+        <div class="content">
+          <div class="xp reveal" style="padding:18px;">
+            <div class="xphead">
+              <div>
+                <p class="xptitle" id="aboutHeadline">Focused, reliable, and ready to contribute</p>
+                <p class="xpsub" id="aboutSub">Clear communication • Fast learning • Team-friendly</p>
+              </div>
+            </div>
+            <ul class="clean" id="aboutBullets"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card section reveal" id="experience">
+        <div class="section-title">
+          <h2 id="secExp">Experience</h2>
+          <span id="secExpHint">Selected roles</span>
+        </div>
+        <div class="content" id="expList"></div>
+      </section>
+
+      <section class="card section reveal" id="skills">
+        <div class="section-title">
+          <h2 id="secSkills">Skills</h2>
+          <span id="secSkillsHint">Practical strengths</span>
+        </div>
+        <div class="content">
+          <div class="chips reveal" id="skillsChips"></div>
+        </div>
+      </section>
+
+      <section class="card section reveal" id="languages">
+        <div class="section-title">
+          <h2 id="secLangs">Languages</h2>
+          <span id="secLangsHint">Levels</span>
+        </div>
+        <div class="content">
+          <div class="chips reveal" id="langChips"></div>
+        </div>
+      </section>
+
+      <section class="card section reveal" id="education">
+        <div class="section-title">
+          <h2 id="secEdu">Education</h2>
+          <span id="secEduHint">Studies</span>
+        </div>
+        <div class="content" id="eduList"></div>
+      </section>
+    </main>
+
+    <div class="foot" id="footerNote"></div>
+  </div>
+
+  <script>
+    // === Data (based on your PDF) ===
+    const PERSON = {
+      fullName: "Hicham Choukrane",
+      dob: "04/03/2003",
+      address: "Via del Vò 20, Galliate (NO)",
+      phone: "3248454214",
+      email: "hichamchokrane9@gmail.com",
+      nationality: {
+        en: "Moroccan",
+        it: "Marocchina",
+        ar: "مغربية"
+      }
+    };
+
+    const I18N = {
+      en: {
+        meta: { lang:"en", dir:"ltr", code:"EN" },
+        nav: { about:"About", exp:"Experience", skills:"Skills", langs:"Languages", edu:"Education" },
+        brand: { tag:"Modern CV" },
+        hero: {
+          role:"Warehouse & General Operations Assistant",
+          availability:"Available to work",
+          about:
+            "Reliable, hands-on professional with experience in warehouse logistics, goods handling, supermarket unloading/stocking, green area maintenance, and drywall work. Confident with computers, electric/manual forklifts & pallet trucks, and powered garden equipment."
+        },
+        labels: {
+          personal:"Personal info",
+          name:"Full name",
+          dob:"Date of birth",
+          address:"Address",
+          phone:"Phone",
+          email:"Email",
+          nationality:"Nationality"
+        },
+        sections: {
+          about:{ title:"About", hint:"Profile" },
+          exp:{ title:"Experience", hint:"Selected roles" },
+          skills:{ title:"Skills", hint:"Practical strengths" },
+          langs:{ title:"Languages", hint:"Levels" },
+          edu:{ title:"Education", hint:"Studies" }
+        },
+        aboutBox:{
+          headline:"Focused, reliable, and ready to contribute",
+          sub:"Clear communication • Fast learning • Team-friendly",
+          bullets:[
+            "Experienced in loading/unloading, stock organization, and day-to-day warehouse support.",
+            "Comfortable operating electric/manual forklifts and pallet-handling equipment as required.",
+            "Hands-on approach, safety-minded, and consistent in physically demanding environments.",
+            "Punctual, dependable, and with regular legal documents in Italy."
+          ]
+        },
+        experience:[
+          {
+            title:"Warehouse Associate",
+            sub:"Loading/unloading • Product organization • Inventory support",
+            bullets:[
+              "Loaded and unloaded goods; moved items safely within the warehouse.",
+              "Organized products and kept storage areas tidy and efficient.",
+              "Used electric and manual handling equipment to support daily operations."
+            ]
+          },
+          {
+            title:"Slaughterhouse Worker (Meat Processing Plant)",
+            sub:"Processing • Hygiene & safety routines",
+            bullets:[
+              "Worked on animal processing activities for a meat export company.",
+              "Followed hygiene, safety, and workflow procedures to maintain quality."
+            ]
+          },
+          {
+            title:"Gardener / Green Areas Maintenance",
+            sub:"Green space care • Lawn cutting equipment",
+            bullets:[
+              "Maintained green areas and performed routine outdoor care tasks.",
+              "Used lawn-cutting machinery and basic maintenance tools."
+            ]
+          },
+          {
+            title:"Supermarket Goods Unloading & Stocking Assistant",
+            sub:"Truck unloading • Shelving • Stock replenishment",
+            bullets:[
+              "Unloaded trucks and moved goods to storage and shop-floor areas.",
+              "Replenished shelves and supported orderly product placement."
+            ]
+          },
+          {
+            title:"Drywall Worker (Plasterboard)",
+            sub:"3-month assignment at Monopoli Monitor",
+            bullets:[
+              "Assembled and finished plasterboard structures (drywall).",
+              "Supported installation and refinishing work with attention to detail."
+            ]
+          }
+        ],
+        skillsChips:[
+          "Confident computer user",
+          "Electric & manual forklifts / pallet trucks",
+          "Loading & unloading operations",
+          "Stock organization & shelving",
+          "Green area maintenance",
+          "Lawn-cutting machinery",
+          "Reliable & punctual",
+          "Teamwork & adaptability"
+        ],
+        languages:[
+          { label:"Arabic", level:"Native" },
+          { label:"English", level:"Intermediate" },
+          { label:"Italian", level:"A2" }
+        ],
+        education:[
+          {
+            title:"High School Diploma — Experimental Sciences",
+            sub:"Istituto “Bir Anzarane” (Morocco) • June 2021",
+            bullets:[]
+          },
+          {
+            title:"Declaration of Value",
+            sub:"Issued by the Consulate General of Italy in Casablanca • 06/03/2025",
+            bullets:[]
+          }
+        ],
+        footer:"Tip: click the small button on the top-right to switch languages (EN → IT → AR)."
+      },
+
+      it: {
+        meta: { lang:"it", dir:"ltr", code:"IT" },
+        nav: { about:"Profilo", exp:"Esperienza", skills:"Competenze", langs:"Lingue", edu:"Formazione" },
+        brand: { tag:"CV moderno" },
+        hero: {
+          role:"Operatore di magazzino & supporto operativo",
+          availability:"Disponibile al lavoro",
+          about:
+            "Operatore affidabile e pratico con esperienza in logistica di magazzino, movimentazione e sistemazione merci, scarico e rifornimento scaffali, manutenzione del verde e lavori in cartongesso. Buona dimestichezza con il PC, carrelli elevatori elettrici e manuali e attrezzature per la cura del verde."
+        },
+        labels: {
+          personal:"Informazioni personali",
+          name:"Nome e Cognome",
+          dob:"Data di nascita",
+          address:"Indirizzo",
+          phone:"Telefono",
+          email:"Email",
+          nationality:"Nazionalità"
+        },
+        sections: {
+          about:{ title:"Profilo", hint:"Presentazione" },
+          exp:{ title:"Esperienza", hint:"Ruoli principali" },
+          skills:{ title:"Competenze", hint:"Punti di forza" },
+          langs:{ title:"Lingue", hint:"Livelli" },
+          edu:{ title:"Formazione", hint:"Istruzione" }
+        },
+        aboutBox:{
+          headline:"Affidabile, veloce ad apprendere, orientato al lavoro",
+          sub:"Comunicazione chiara • Apprendimento rapido • Spirito di squadra",
+          bullets:[
+            "Esperienza in carico/scarico, organizzazione scorte e supporto operativo quotidiano in magazzino.",
+            "Uso di carrelli elevatori elettrici e manuali e attrezzature per la movimentazione merci.",
+            "Attitudine pratica, attenzione alla sicurezza e buona resistenza al lavoro fisico.",
+            "Puntuale e affidabile, con documenti legali regolari in Italia."
+          ]
+        },
+        experience:[
+          {
+            title:"Magazziniere",
+            sub:"Carico/scarico • Sistemazione prodotti • Supporto scorte",
+            bullets:[
+              "Attività di carico e scarico merci e movimentazione interna.",
+              "Sistemazione prodotti e mantenimento dell’ordine nelle aree di stoccaggio.",
+              "Utilizzo di carrelli elevatori elettrici e manuali secondo le esigenze operative."
+            ]
+          },
+          {
+            title:"Operaio macellatore presso mattatoio",
+            sub:"Macellazione • Procedure igieniche e sicurezza",
+            bullets:[
+              "Lavoro di macellazione per un’azienda di esportazione carne.",
+              "Rispetto di procedure, pulizia e flussi di lavoro per garantire qualità e sicurezza."
+            ]
+          },
+          {
+            title:"Giardiniere",
+            sub:"Cura del verde • Taglio erba e manutenzioni",
+            bullets:[
+              "Cura e manutenzione di spazi verdi e attività operative all’aperto.",
+              "Utilizzo di macchinari per il taglio dell’erba e strumenti di manutenzione."
+            ]
+          },
+          {
+            title:"Addetto allo scarico merci per supermercato",
+            sub:"Scarico camion • Sistemazione merci • Scaffali",
+            bullets:[
+              "Scarico camion e movimentazione merci verso magazzino e area vendita.",
+              "Sistemazione prodotti sugli scaffali e supporto al rifornimento."
+            ]
+          },
+          {
+            title:"Operaio cartongessista",
+            sub:"Tre mesi presso Monopoli Monitor",
+            bullets:[
+              "Montaggio e rifinitura di strutture in cartongesso.",
+              "Supporto alle lavorazioni di posa e finitura con attenzione ai dettagli."
+            ]
+          }
+        ],
+        skillsChips:[
+          "Ottima conoscenza del computer",
+          "Carrelli elevatori elettrici e manuali",
+          "Carico/scarico e movimentazione merci",
+          "Sistemazione prodotti e scaffali",
+          "Manutenzione aree verdi",
+          "Macchinari per taglio erba",
+          "Affidabilità e puntualità",
+          "Adattabilità e lavoro di squadra"
+        ],
+        languages:[
+          { label:"Arabo", level:"Madrelingua" },
+          { label:"Inglese", level:"Intermedio" },
+          { label:"Italiano", level:"A2" }
+        ],
+        education:[
+          {
+            title:"Diploma di Maturità in Scienze Sperimentali",
+            sub:"Istituto “Bir Anzarane” (Marocco) • Giugno 2021",
+            bullets:[]
+          },
+          {
+            title:"Dichiarazione di Valore",
+            sub:"Consolato Generale d’Italia a Casablanca • 06/03/2025",
+            bullets:[]
+          }
+        ],
+        footer:"Suggerimento: premi il pulsante in alto a destra per cambiare lingua (EN → IT → AR)."
+      },
+
+      ar: {
+        meta: { lang:"ar", dir:"rtl", code:"AR" },
+        nav: { about:"نبذة", exp:"الخبرات", skills:"المهارات", langs:"اللغات", edu:"التعليم" },
+        brand: { tag:"سيرة ذاتية حديثة" },
+        hero: {
+          role:"مساعد عمليات ولوجستيات / عامل مستودع",
+          availability:"متاح للعمل",
+          about:
+            "عامل عملي وموثوق لديه خبرة في لوجستيات المستودعات، تحميل وتنزيل البضائع وترتيبها، تفريغ وتعبئة رفوف السوبرماركت، صيانة المساحات الخضراء، وأعمال الجبس بورد. متمكن من استخدام الحاسوب وتشغيل الرافعات اليدوية والكهربائية ومعدات قصّ العشب."
+        },
+        labels: {
+          personal:"المعلومات الشخصية",
+          name:"الاسم الكامل",
+          dob:"تاريخ الميلاد",
+          address:"العنوان",
+          phone:"الهاتف",
+          email:"البريد الإلكتروني",
+          nationality:"الجنسية"
+        },
+        sections: {
+          about:{ title:"نبذة", hint:"تعريف سريع" },
+          exp:{ title:"الخبرات", hint:"أبرز الأعمال" },
+          skills:{ title:"المهارات", hint:"نقاط القوة" },
+          langs:{ title:"اللغات", hint:"المستويات" },
+          edu:{ title:"التعليم", hint:"الدراسة" }
+        },
+        aboutBox:{
+          headline:"ملتزم، سريع التعلّم، وجاهز للإضافة",
+          sub:"تواصل واضح • تعلّم سريع • روح فريق",
+          bullets:[
+            "خبرة في التحميل والتنزيل وتنظيم المخزون ودعم عمليات المستودع اليومية.",
+            "القدرة على تشغيل الرافعات الكهربائية واليدوية ومعدات مناولة البضائع حسب الحاجة.",
+            "حرص على السلامة وملاءمة للعمل البدني مع التزام وانضباط.",
+            "دقيق في المواعيد وموثوق، ووثائقي القانونية في إيطاليا منتظمة."
+          ]
+        },
+        experience:[
+          {
+            title:"عامل مستودع",
+            sub:"تحميل/تنزيل • تنظيم المنتجات • دعم المخزون",
+            bullets:[
+              "تنفيذ عمليات تحميل وتنزيل البضائع ونقلها داخل المستودع بأمان.",
+              "ترتيب المنتجات والمحافظة على التنظيم داخل مناطق التخزين.",
+              "استخدام معدات المناولة والرافعات الكهربائية واليدوية وفق متطلبات العمل."
+            ]
+          },
+          {
+            title:"عامل مسلخ (مصنع تجهيز اللحوم)",
+            sub:"تجهيز • نظافة وسلامة",
+            bullets:[
+              "العمل في تجهيز الذبائح لصالح شركة متخصصة في تصدير اللحوم.",
+              "اتباع إجراءات النظافة والسلامة وسير العمل لضمان الجودة."
+            ]
+          },
+          {
+            title:"عامل حدائق وصيانة مساحات خضراء",
+            sub:"عناية بالحدائق • معدات قصّ العشب",
+            bullets:[
+              "صيانة المساحات الخضراء وتنفيذ أعمال العناية الروتينية في الهواء الطلق.",
+              "تشغيل معدات قصّ العشب وأدوات الصيانة الأساسية."
+            ]
+          },
+          {
+            title:"مساعد تفريغ بضائع وترتيب رفوف (سوبرماركت)",
+            sub:"تفريغ الشاحنات • ترتيب • رفوف",
+            bullets:[
+              "تفريغ الشاحنات ونقل البضائع إلى المخزن ومنطقة العرض.",
+              "ترتيب المنتجات على الرفوف ودعم عملية إعادة التعبئة."
+            ]
+          },
+          {
+            title:"عامل جبس بورد (Drywall)",
+            sub:"لمدة 3 أشهر لدى Monopoli Monitor",
+            bullets:[
+              "تركيب وإنهاء هياكل الجبس بورد مع دقة في التفاصيل.",
+              "المساعدة في أعمال التركيب والتشطيب وفق متطلبات الموقع."
+            ]
+          }
+        ],
+        skillsChips:[
+          "إجادة استخدام الحاسوب",
+          "رافعات كهربائية ويدوية / معدات مناولة",
+          "تحميل وتنزيل البضائع",
+          "تنظيم المخزون وترتيب الرفوف",
+          "صيانة المساحات الخضراء",
+          "تشغيل معدات قصّ العشب",
+          "الالتزام بالمواعيد والموثوقية",
+          "العمل ضمن فريق والتكيّف"
+        ],
+        languages:[
+          { label:"العربية", level:"اللغة الأم" },
+          { label:"الإنجليزية", level:"متوسط" },
+          { label:"الإيطالية", level:"A2" }
+        ],
+        education:[
+          {
+            title:"شهادة البكالوريا — علوم تجريبية",
+            sub:"معهد “Bir Anzarane” (المغرب) • يونيو 2021",
+            bullets:[]
+          },
+          {
+            title:"تصريح معادلة/قيمة الشهادة (Declaration of Value)",
+            sub:"القنصلية العامة لإيطاليا في الدار البيضاء • 06/03/2025",
+            bullets:[]
+          }
+        ],
+        footer:"ملاحظة: اضغط زر الأعلى يمينًا لتغيير اللغة بالترتيب (EN → IT → AR)."
+      }
+    };
+
+    const ORDER = ["en","it","ar"];
+    let langIndex = 0;
+
+    // === Helpers ===
+    function el(tag, cls, text){
+      const n = document.createElement(tag);
+      if(cls) n.className = cls;
+      if(text != null) n.textContent = text;
+      return n;
+    }
+
+    function setDocLang(meta){
+      document.documentElement.lang = meta.lang;
+      document.documentElement.dir = meta.dir;
+      document.getElementById("langCode").textContent = meta.code;
+    }
+
+    function buildPersonalInfo(t){
+      const box = document.getElementById("personalInfo");
+      box.innerHTML = "";
+
+      const rows = [
+        [t.labels.name, PERSON.fullName],
+        [t.labels.dob, PERSON.dob],
+        [t.labels.address, PERSON.address],
+        [t.labels.phone, PERSON.phone],
+        [t.labels.email, PERSON.email],
+        [t.labels.nationality, PERSON.nationality[t.meta.lang] || PERSON.nationality.en]
+      ];
+
+      rows.forEach(([k,v])=>{
+        const row = el("div","kvrow");
+        row.appendChild(el("div","k",k));
+
+        const val = el("div","v");
+        if(k === t.labels.email){
+          const a = el("a","");
+          a.href = "mailto:" + v;
+          a.textContent = v;
+          val.appendChild(a);
+        }else if(k === t.labels.phone){
+          const a = el("a","");
+          a.href = "tel:" + v.replace(/\s+/g,"");
+          a.textContent = v;
+          val.appendChild(a);
+        }else{
+          val.textContent = v;
+        }
+
+        row.appendChild(val);
+        box.appendChild(row);
+      });
+    }
+
+    function buildAbout(t){
+      document.getElementById("aboutHeadline").textContent = t.aboutBox.headline;
+      document.getElementById("aboutSub").textContent = t.aboutBox.sub;
+
+      const ul = document.getElementById("aboutBullets");
+      ul.innerHTML = "";
+      t.aboutBox.bullets.forEach(b=>{
+        ul.appendChild(el("li","",b));
+      });
+    }
+
+    function buildExperience(t){
+      const root = document.getElementById("expList");
+      root.innerHTML = "";
+
+      t.experience.forEach((x, idx)=>{
+        const card = el("article","xp reveal");
+        const head = el("div","xphead");
+        const left = el("div","");
+        left.appendChild(el("p","xptitle", x.title));
+        left.appendChild(el("p","xpsub", x.sub));
+        head.appendChild(left);
+        card.appendChild(head);
+
+        const ul = el("ul","clean");
+        x.bullets.forEach(b=> ul.appendChild(el("li","",b)));
+        card.appendChild(ul);
+
+        root.appendChild(card);
+      });
+    }
+
+    function buildSkills(t){
+      const root = document.getElementById("skillsChips");
+      root.innerHTML = "";
+      t.skillsChips.forEach(s=>{
+        root.appendChild(el("span","chip",s));
+      });
+    }
+
+    function buildLanguages(t){
+      const root = document.getElementById("langChips");
+      root.innerHTML = "";
+      t.languages.forEach(l=>{
+        root.appendChild(el("span","chip", `${l.label} — ${l.level}`));
+      });
+    }
+
+    function buildEducation(t){
+      const root = document.getElementById("eduList");
+      root.innerHTML = "";
+
+      t.education.forEach(e=>{
+        const card = el("article","xp reveal");
+        const head = el("div","xphead");
+        const left = el("div","");
+        left.appendChild(el("p","xptitle", e.title));
+        left.appendChild(el("p","xpsub", e.sub));
+        head.appendChild(left);
+        card.appendChild(head);
+
+        if(e.bullets && e.bullets.length){
+          const ul = el("ul","clean");
+          e.bullets.forEach(b=> ul.appendChild(el("li","",b)));
+          card.appendChild(ul);
+        }
+        root.appendChild(card);
+      });
+    }
+
+    function setText(t){
+      // Brand + hero
+      document.getElementById("brandName").textContent = PERSON.fullName;
+      document.getElementById("brandTag").textContent = t.brand.tag;
+
+      document.getElementById("name").textContent: PERSON.fullName;
+      document.getElementById("name").textContent = PERSON.fullName;
+      document.getElementById("role").textContent = t.hero.role;
+      document.getElementById("availability").textContent = t.hero.availability;
+      document.getElementById("aboutText").textContent = t.hero.about;
+
+      // Nav
+      document.getElementById("navAbout").textContent = t.nav.about;
+      document.getElementById("navExp").textContent = t.nav.exp;
+      document.getElementById("navSkills").textContent = t.nav.skills;
+      document.getElementById("navLangs").textContent = t.nav.langs;
+      document.getElementById("navEdu").textContent = t.nav.edu;
+
+      // Sections
+      document.getElementById("secAbout").textContent = t.sections.about.title;
+      document.getElementById("secAboutHint").textContent = t.sections.about.hint;
+
+      document.getElementById("secExp").textContent = t.sections.exp.title;
+      document.getElementById("secExpHint").textContent = t.sections.exp.hint;
+
+      document.getElementById("secSkills").textContent = t.sections.skills.title;
+      document.getElementById("secSkillsHint").textContent = t.sections.skills.hint;
+
+      document.getElementById("secLangs").textContent = t.sections.langs.title;
+      document.getElementById("secLangsHint").textContent = t.sections.langs.hint;
+
+      document.getElementById("secEdu").textContent = t.sections.edu.title;
+      document.getElementById("secEduHint").textContent = t.sections.edu.hint;
+
+      document.getElementById("footerNote").textContent = t.footer;
+
+      // Build blocks
+      buildPersonalInfo(t);
+      buildAbout(t);
+      buildExperience(t);
+      buildSkills(t);
+      buildLanguages(t);
+      buildEducation(t);
+
+      // Re-run reveal observer for newly built nodes
+      setupReveals(true);
+    }
+
+    // === Reveal on scroll ===
+    let revealObserver;
+    function setupReveals(rebuild=false){
+      if(revealObserver && rebuild){
+        revealObserver.disconnect();
+      }
+      const nodes = document.querySelectorAll(".reveal");
+      if(!revealObserver){
+        revealObserver = new IntersectionObserver((entries)=>{
+          entries.forEach(e=>{
+            if(e.isIntersecting){
+              e.target.classList.add("in");
+              revealObserver.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12 });
+      }
+      nodes.forEach(n=>{
+        if(!n.classList.contains("in")){
+          revealObserver.observe(n);
+        }
+      });
+    }
+
+    // === Language switch ===
+    function setLanguage(code){
+      const t = I18N[code];
+      setDocLang(t.meta);
+      setText(t);
+      // small micro-anim
+      const btn = document.getElementById("langBtn");
+      btn.animate(
+        [{transform:"translateY(-1px) scale(1.03)"},{transform:"translateY(0) scale(1)"}],
+        {duration:260, easing:"cubic-bezier(.2,.85,.2,1)"}
+      );
+    }
+
+    document.getElementById("langBtn").addEventListener("click", ()=>{
+      langIndex = (langIndex + 1) % ORDER.length;
+      setLanguage(ORDER[langIndex]);
+    });
+
+    // Keyboard: Ctrl+L cycles languages (optional "secret")
+    window.addEventListener("keydown", (e)=>{
+      if(e.ctrlKey && (e.key === "l" || e.key === "L")){
+        e.preventDefault();
+        langIndex = (langIndex + 1) % ORDER.length;
+        setLanguage(ORDER[langIndex]);
+      }
+    });
+
+    // Init
+    setupReveals();
+    setLanguage("en"); // default EN
+  </script>
+</body>
+</html>
