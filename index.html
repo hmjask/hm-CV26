@@ -1,13 +1,11 @@
-<!-- ========== PART 1 / 4 ========== -->
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="it" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <title>CV — Hicham Choukrane</title>
 
-  <!-- Fonts (single-file HTML, external font only) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -53,7 +51,6 @@
       overflow-x:hidden;
     }
 
-    /* Subtle animated background blobs */
     .bg-blobs{
       position:fixed; inset:0; pointer-events:none; z-index:-1;
       filter: blur(45px) saturate(120%);
@@ -85,7 +82,6 @@
       margin: 28px auto 60px;
     }
 
-    /* Top bar */
     .topbar{
       display:flex; align-items:center; justify-content:space-between;
       gap:14px;
@@ -145,7 +141,6 @@
       transform: translateY(-1px);
     }
 
-    /* Secret language button */
     .langbtn{
       appearance:none; border:0; cursor:pointer;
       padding: 10px 12px;
@@ -176,7 +171,6 @@
       50%{ opacity:.75; }
     }
 
-    /* Layout */
     .grid{
       display:grid;
       grid-template-columns: 360px 1fr;
@@ -192,7 +186,6 @@
       nav{ justify-content:flex-start; }
     }
 
-    /* Cards */
     .card{
       background: var(--glass);
       border: 1px solid rgba(255,255,255,.10);
@@ -285,9 +278,7 @@
       color: white;
       border-color: rgba(47,230,208,.55);
     }
-<!-- ========== PART 2 / 4 ========== -->
-    /* Right content */
-    .section{
+.section{
       scroll-margin-top: 24px;
     }
     .section-title{
@@ -316,7 +307,6 @@
       gap: 14px;
     }
 
-    /* Experience cards */
     .xp{
       border-radius: var(--radius2);
       border: 1px solid rgba(255,255,255,.10);
@@ -365,7 +355,6 @@
     }
     ul.clean li{ margin: 6px 0; }
 
-    /* Chips */
     .chips{
       display:flex;
       flex-wrap:wrap;
@@ -397,7 +386,6 @@
       border-color: rgba(255,255,255,.16);
     }
 
-    /* Reveal on scroll */
     .reveal{
       opacity:0;
       transform: translateY(14px);
@@ -408,7 +396,6 @@
       transform: translateY(0);
     }
 
-    /* Footer mini */
     .foot{
       margin-top: 14px;
       color: var(--muted2);
@@ -417,7 +404,6 @@
       text-align:center;
     }
 
-    /* RTL support */
     html[dir="rtl"] body{
       font-family: Cairo, Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
     }
@@ -428,7 +414,6 @@
     html[dir="rtl"] .xphead{ flex-direction: row-reverse; }
     html[dir="rtl"] nav{ direction:rtl; }
 
-    /* Print */
     @media print{
       .topbar, .bg-blobs{ display:none !important; }
       body{ background:white !important; color:#111 !important; }
@@ -438,7 +423,6 @@
       .navlink{ display:none !important; }
     }
 
-    /* Smooth scroll */
     html{ scroll-behavior:smooth; }
   </style>
 </head>
@@ -456,38 +440,36 @@
         <div class="mark" aria-hidden="true"></div>
         <div class="brand-title">
           <strong id="brandName">Hicham Choukrane</strong>
-          <span id="brandTag">Modern CV</span>
+          <span id="brandTag">CV moderno</span>
         </div>
       </div>
 
       <nav aria-label="Sections">
-        <a class="navlink" href="#about" id="navAbout">About</a>
-        <a class="navlink" href="#experience" id="navExp">Experience</a>
-        <a class="navlink" href="#skills" id="navSkills">Skills</a>
-        <a class="navlink" href="#languages" id="navLangs">Languages</a>
-        <a class="navlink" href="#education" id="navEdu">Education</a>
+        <a class="navlink" href="#about" id="navAbout">Profilo</a>
+        <a class="navlink" href="#experience" id="navExp">Esperienza</a>
+        <a class="navlink" href="#skills" id="navSkills">Competenze</a>
+        <a class="navlink" href="#languages" id="navLangs">Lingue</a>
+        <a class="navlink" href="#education" id="navEdu">Formazione</a>
       </nav>
 
       <button class="langbtn" id="langBtn" type="button" aria-label="Secret language switch">
         <span class="spark" aria-hidden="true"></span>
-        <span id="langCode">EN</span>
+        <span id="langCode">IT</span>
       </button>
     </header>
 
     <main class="grid">
-      <!-- Left column -->
       <aside class="card reveal">
         <div class="pad-lg hero">
           <h1 class="name" id="name">Hicham Choukrane</h1>
 
           <p class="role" id="roleLine">
-            <span class="pill"><i></i><span id="role">Warehouse & General Operations Assistant</span></span>
-            <span class="pill"><i></i><span id="availability">Available to work</span></span>
+            <span class="pill"><i></i><span id="role">Magazziniere / Addetto Logistica / Operatore Multiservizi</span></span>
+            <span class="pill"><i></i><span id="availability">Disponibile da subito</span></span>
           </p>
 
           <p class="about" id="aboutText">
-            Reliable, hands-on professional with experience in warehouse logistics, goods handling, supermarket unloading/stocking,
-            green area maintenance, and drywall work. Confident with computers, electric/manual forklifts & pallet trucks, and powered garden equipment.
+            Lavoratore affidabile e versatile con esperienza in magazzino, logistica, consegne fast food, macelleria, supporto in tipografia, giardinaggio e lavori in cartongesso. Ottime competenze informatiche e tecnologiche, apprendimento rapido, grande adattabilità e disponibilità a un lavoro full-time con contratto stabile.
           </p>
 
           <div class="divider"></div>
@@ -496,18 +478,17 @@
         </div>
       </aside>
 
-      <!-- Right column -->
       <section class="card section reveal" id="about">
         <div class="section-title">
-          <h2 id="secAbout">About</h2>
-          <span id="secAboutHint">Profile</span>
+          <h2 id="secAbout">Profilo</h2>
+          <span id="secAboutHint">Presentazione</span>
         </div>
         <div class="content">
           <div class="xp reveal" style="padding:18px;">
             <div class="xphead">
               <div>
-                <p class="xptitle" id="aboutHeadline">Focused, reliable, and ready to contribute</p>
-                <p class="xpsub" id="aboutSub">Clear communication • Fast learning • Team-friendly</p>
+                <p class="xptitle" id="aboutHeadline">Motivato, affidabile e pronto a crescere professionalmente</p>
+                <p class="xpsub" id="aboutSub">Apprendimento rapido • Lavoro di squadra • Flessibilità</p>
               </div>
             </div>
             <ul class="clean" id="aboutBullets"></ul>
@@ -517,26 +498,25 @@
 
       <section class="card section reveal" id="experience">
         <div class="section-title">
-          <h2 id="secExp">Experience</h2>
-          <span id="secExpHint">Selected roles</span>
+          <h2 id="secExp">Esperienza</h2>
+          <span id="secExpHint">Esperienze principali</span>
         </div>
         <div class="content" id="expList"></div>
       </section>
-<!-- ========== PART 3 / 4 ========== -->
+
       <section class="card section reveal" id="skills">
         <div class="section-title">
-          <h2 id="secSkills">Skills</h2>
-          <span id="secSkillsHint">Practical strengths</span>
+          <h2 id="secSkills">Competenze</h2>
+          <span id="secSkillsHint">Punti di forza</span>
         </div>
         <div class="content">
           <div class="chips reveal" id="skillsChips"></div>
         </div>
       </section>
-
-      <section class="card section reveal" id="languages">
+<section class="card section reveal" id="languages">
         <div class="section-title">
-          <h2 id="secLangs">Languages</h2>
-          <span id="secLangsHint">Levels</span>
+          <h2 id="secLangs">Lingue</h2>
+          <span id="secLangsHint">Livelli</span>
         </div>
         <div class="content">
           <div class="chips reveal" id="langChips"></div>
@@ -545,8 +525,8 @@
 
       <section class="card section reveal" id="education">
         <div class="section-title">
-          <h2 id="secEdu">Education</h2>
-          <span id="secEduHint">Studies</span>
+          <h2 id="secEdu">Formazione</h2>
+          <span id="secEduHint">Studi</span>
         </div>
         <div class="content" id="eduList"></div>
       </section>
@@ -556,17 +536,16 @@
   </div>
 
   <script>
-    // === Data (based on your PDF) ===
     const PERSON = {
       fullName: "Hicham Choukrane",
       dob: "04/03/2003",
-      address: "Via del Vò 20, Galliate (NO)",
+      address: "Galliate (NO), Italy",
       phone: "3248454214",
       email: "hichamchokrane9@gmail.com",
       nationality: {
         en: "Moroccan",
-        it: "Marocchina",
-        ar: "مغربية"
+        it: "Marocchino",
+        ar: "مغربي"
       }
     };
 
@@ -576,10 +555,10 @@
         nav: { about:"About", exp:"Experience", skills:"Skills", langs:"Languages", edu:"Education" },
         brand: { tag:"Modern CV" },
         hero: {
-          role:"Warehouse & General Operations Assistant",
-          availability:"Available to work",
+          role:"Warehouse Operator / Logistics Assistant / Multiservice Worker",
+          availability:"Available immediately",
           about:
-            "Reliable, hands-on professional with experience in warehouse logistics, goods handling, supermarket unloading/stocking, green area maintenance, and drywall work. Confident with computers, electric/manual forklifts & pallet trucks, and powered garden equipment."
+            "Reliable and versatile worker with experience in warehouse operations, logistics, fast food delivery, meat processing, printing support, gardening, and drywall/cartongesso work. Strong computer and technology skills, fast learner, adaptable, and ready for full-time work with a stable contract."
         },
         labels: {
           personal:"Personal info",
@@ -592,92 +571,103 @@
         },
         sections: {
           about:{ title:"About", hint:"Profile" },
-          exp:{ title:"Experience", hint:"Selected roles" },
-          skills:{ title:"Skills", hint:"Practical strengths" },
+          exp:{ title:"Experience", hint:"Main roles" },
+          skills:{ title:"Skills", hint:"Strengths" },
           langs:{ title:"Languages", hint:"Levels" },
           edu:{ title:"Education", hint:"Studies" }
         },
         aboutBox:{
-          headline:"Focused, reliable, and ready to contribute",
-          sub:"Clear communication • Fast learning • Team-friendly",
+          headline:"Motivated, reliable, and ready to grow professionally",
+          sub:"Fast learning • Teamwork • Flexibility",
           bullets:[
-            "Experienced in loading/unloading, stock organization, and day-to-day warehouse support.",
-            "Comfortable operating electric/manual forklifts and pallet-handling equipment as required.",
-            "Hands-on approach, safety-minded, and consistent in physically demanding environments.",
-            "Punctual, dependable, and with regular legal documents in Italy."
+            "Experienced in warehouse operations, goods handling, picking, packing, and stock organization.",
+            "Worked at Amazon Italia Logistica and gained practical experience using warehouse technologies and scanners.",
+            "Background in fast food delivery, meat processing, gardening, printing support, and drywall/cartongesso work.",
+            "Legally authorized to work in Italy, immediately available, and open to relocation including Rome."
           ]
         },
         experience:[
           {
-            title:"Warehouse Associate",
-            sub:"Loading/unloading • Product organization • Inventory support",
+            title:"Warehouse Associate — Amazon Italia Logistica",
+            sub:"Adecco Italia Spa • 18/11/2025 – 18/04/2026",
             bullets:[
-              "Loaded and unloaded goods; moved items safely within the warehouse.",
-              "Organized products and kept storage areas tidy and efficient.",
-              "Used electric and manual handling equipment to support daily operations."
+              "Received and checked incoming products.",
+              "Stored, picked, packed, and prepared goods for shipment.",
+              "Used advanced warehouse technologies and scanning tools.",
+              "Followed strict safety and quality procedures in daily operations."
             ]
           },
           {
-            title:"Slaughterhouse Worker (Meat Processing Plant)",
-            sub:"Processing • Hygiene & safety routines",
+            title:"Fast Food Delivery Driver (Part-time)",
+            sub:"Current position",
             bullets:[
-              "Worked on animal processing activities for a meat export company.",
-              "Followed hygiene, safety, and workflow procedures to maintain quality."
+              "Delivered food orders efficiently and on time.",
+              "Managed routes and customer handovers with reliability and punctuality.",
+              "Worked under pressure while maintaining service quality."
             ]
           },
           {
-            title:"Gardener / Green Areas Maintenance",
-            sub:"Green space care • Lawn cutting equipment",
+            title:"Warehouse Worker",
+            sub:"General warehouse support",
             bullets:[
-              "Maintained green areas and performed routine outdoor care tasks.",
-              "Used lawn-cutting machinery and basic maintenance tools."
+              "Supported loading, unloading, stock organization, and handling operations.",
+              "Maintained order and efficiency in storage areas.",
+              "Worked in physically demanding environments with discipline and consistency."
             ]
           },
           {
-            title:"Supermarket Goods Unloading & Stocking Assistant",
-            sub:"Truck unloading • Shelving • Stock replenishment",
+            title:"Butchery / Meat Processing Support",
+            sub:"Rome • 1 year",
             bullets:[
-              "Unloaded trucks and moved goods to storage and shop-floor areas.",
-              "Replenished shelves and supported orderly product placement."
+              "Worked in the meat sector with operational support duties.",
+              "Handled meat storage and organization in refrigerated environments.",
+              "Supported routine processing tasks while respecting hygiene standards."
             ]
           },
           {
-            title:"Drywall Worker (Plasterboard)",
-            sub:"3-month assignment at Monopoli Monitor",
+            title:"Other Practical Work Experience",
+            sub:"Multisector experience",
             bullets:[
-              "Assembled and finished plasterboard structures (drywall).",
-              "Supported installation and refinishing work with attention to detail."
+              "Gardening and green area maintenance.",
+              "Drywall / cartongesso and gypsum-related work.",
+              "Printing shop / copy center support.",
+              "Forklift driving experience."
             ]
           }
         ],
         skillsChips:[
-          "Confident computer user",
-          "Electric & manual forklifts / pallet trucks",
-          "Loading & unloading operations",
-          "Stock organization & shelving",
-          "Green area maintenance",
-          "Lawn-cutting machinery",
-          "Reliable & punctual",
-          "Teamwork & adaptability"
+          "Warehouse operations",
+          "Picking & packing",
+          "Goods handling",
+          "Stock organization",
+          "Scanner use",
+          "Forklift",
+          "Computer skills",
+          "Microsoft Office",
+          "Fast learning",
+          "Teamwork",
+          "Time management",
+          "Punctuality",
+          "Discipline",
+          "Flexibility",
+          "Physical stamina",
+          "Reliability"
         ],
         languages:[
           { label:"Arabic", level:"Native" },
-          { label:"English", level:"Intermediate" },
-          { label:"Italian", level:"A2" }
+          { label:"Italian", level:"A2" },
+          { label:"English", level:"Intermediate / Good" }
         ],
         education:[
           {
-            title:"High School Diploma — Experimental Sciences",
-            sub:"Istituto “Bir Anzarane” (Morocco) • June 2021",
-            bullets:[]
-          },
-          {
-            title:"Declaration of Value",
-            sub:"Issued by the Consulate General of Italy in Casablanca • 06/03/2025",
-            bullets:[]
+            title:"Baccalaureate in Life and Earth Sciences",
+            sub:"2021",
+            bullets:[
+              "Completed secondary education with specialization in Life and Earth Sciences."
+            ]
           }
         ],
-        footer:"Tip: click the small button on the top-right to switch languages (EN → IT → AR)."
+        footer:"Updated to match the current professional CV version."
       },
 
       it: {
@@ -685,14 +675,14 @@
         nav: { about:"Profilo", exp:"Esperienza", skills:"Competenze", langs:"Lingue", edu:"Formazione" },
         brand: { tag:"CV moderno" },
         hero: {
-          role:"Operatore di magazzino & supporto operativo",
-          availability:"Disponibile al lavoro",
+          role:"Magazziniere / Addetto Logistica / Operatore Multiservizi",
+          availability:"Disponibile da subito",
           about:
-            "Operatore affidabile e pratico con esperienza in logistica di magazzino, movimentazione e sistemazione merci, scarico e rifornimento scaffali, manutenzione del verde e lavori in cartongesso. Buona dimestichezza con il PC, carrelli elevatori elettrici e manuali e attrezzature per la cura del verde."
+            "Lavoratore affidabile e versatile con esperienza in magazzino, logistica, consegne fast food, macelleria, supporto in tipografia, giardinaggio e lavori in cartongesso. Ottime competenze informatiche e tecnologiche, apprendimento rapido, grande adattabilità e disponibilità a un lavoro full-time con contratto stabile."
         },
         labels: {
           personal:"Informazioni personali",
-          name:"Nome e Cognome",
+          name:"Nome completo",
           dob:"Data di nascita",
           address:"Indirizzo",
           phone:"Telefono",
@@ -701,103 +691,114 @@
         },
         sections: {
           about:{ title:"Profilo", hint:"Presentazione" },
-          exp:{ title:"Esperienza", hint:"Ruoli principali" },
+          exp:{ title:"Esperienza", hint:"Esperienze principali" },
           skills:{ title:"Competenze", hint:"Punti di forza" },
           langs:{ title:"Lingue", hint:"Livelli" },
-          edu:{ title:"Formazione", hint:"Istruzione" }
+          edu:{ title:"Formazione", hint:"Studi" }
         },
         aboutBox:{
-          headline:"Affidabile, veloce ad apprendere, orientato al lavoro",
-          sub:"Comunicazione chiara • Apprendimento rapido • Spirito di squadra",
+          headline:"Motivato, affidabile e pronto a crescere professionalmente",
+          sub:"Apprendimento rapido • Lavoro di squadra • Flessibilità",
           bullets:[
-            "Esperienza in carico/scarico, organizzazione scorte e supporto operativo quotidiano in magazzino.",
-            "Uso di carrelli elevatori elettrici e manuali e attrezzature per la movimentazione merci.",
-            "Attitudine pratica, attenzione alla sicurezza e buona resistenza al lavoro fisico.",
-            "Puntuale e affidabile, con documenti legali regolari in Italia."
+            "Esperienza nelle operazioni di magazzino, movimentazione merci, picking, packing e organizzazione dello stock.",
+            "Esperienza in Amazon Italia Logistica con utilizzo di tecnologie e strumenti di scansione di magazzino.",
+            "Esperienza anche nelle consegne fast food, nella macelleria, nel giardinaggio, nel supporto in tipografia e nei lavori di cartongesso.",
+            "Autorizzato legalmente a lavorare in Italia, disponibile da subito e disponibile anche al trasferimento, inclusa Roma."
           ]
         },
         experience:[
           {
+            title:"Addetto alle operazioni di magazzino — Amazon Italia Logistica",
+            sub:"Adecco Italia Spa • 18/11/2025 – 18/04/2026",
+            bullets:[
+              "Ricezione e controllo dei prodotti in arrivo.",
+              "Stoccaggio, prelievo, imballaggio e preparazione della merce per la spedizione.",
+              "Utilizzo di tecnologie avanzate e strumenti di scansione di magazzino.",
+              "Applicazione rigorosa delle procedure di sicurezza e qualità."
+            ]
+          },
+          {
+            title:"Addetto alle consegne fast food (Part-time)",
+            sub:"Posizione attuale",
+            bullets:[
+              "Consegna ordini in modo puntuale ed efficiente.",
+              "Gestione dei percorsi e del contatto con il cliente con affidabilità e precisione.",
+              "Capacità di lavorare sotto pressione mantenendo la qualità del servizio."
+            ]
+          },
+          {
             title:"Magazziniere",
-            sub:"Carico/scarico • Sistemazione prodotti • Supporto scorte",
+            sub:"Esperienza generale di supporto al magazzino",
             bullets:[
-              "Attività di carico e scarico merci e movimentazione interna.",
-              "Sistemazione prodotti e mantenimento dell’ordine nelle aree di stoccaggio.",
-              "Utilizzo di carrelli elevatori elettrici e manuali secondo le esigenze operative."
+              "Supporto nelle attività di carico, scarico, movimentazione e organizzazione merci.",
+              "Mantenimento dell’ordine e dell’efficienza nelle aree di stoccaggio.",
+              "Lavoro in ambienti fisicamente impegnativi con disciplina e costanza."
             ]
           },
           {
-            title:"Operaio macellatore presso mattatoio",
-            sub:"Macellazione • Procedure igieniche e sicurezza",
+            title:"Supporto operativo nel settore macelleria",
+            sub:"Roma • 1 anno",
             bullets:[
-              "Lavoro di macellazione per un’azienda di esportazione carne.",
-              "Rispetto di procedure, pulizia e flussi di lavoro per garantire qualità e sicurezza."
+              "Esperienza nel settore della macelleria con mansioni di supporto operativo.",
+              "Gestione e organizzazione della carne in ambiente refrigerato.",
+              "Supporto alle attività quotidiane nel rispetto delle norme igieniche."
             ]
           },
           {
-            title:"Giardiniere",
-            sub:"Cura del verde • Taglio erba e manutenzioni",
+            title:"Altre esperienze pratiche",
+            sub:"Esperienza multisettoriale",
             bullets:[
-              "Cura e manutenzione di spazi verdi e attività operative all’aperto.",
-              "Utilizzo di macchinari per il taglio dell’erba e strumenti di manutenzione."
-            ]
-          },
-          {
-            title:"Addetto allo scarico merci per supermercato",
-            sub:"Scarico camion • Sistemazione merci • Scaffali",
-            bullets:[
-              "Scarico camion e movimentazione merci verso magazzino e area vendita.",
-              "Sistemazione prodotti sugli scaffali e supporto al rifornimento."
-            ]
-          },
-          {
-            title:"Operaio cartongessista",
-            sub:"Tre mesi presso Monopoli Monitor",
-            bullets:[
-              "Montaggio e rifinitura di strutture in cartongesso.",
-              "Supporto alle lavorazioni di posa e finitura con attenzione ai dettagli."
+              "Giardinaggio e manutenzione del verde.",
+              "Lavori in gesso, cartongesso e supporto operativo manuale.",
+              "Supporto in tipografia / copisteria.",
+              "Esperienza nella guida del carrello elevatore."
             ]
           }
         ],
         skillsChips:[
-          "Ottima conoscenza del computer",
-          "Carrelli elevatori elettrici e manuali",
-          "Carico/scarico e movimentazione merci",
-          "Sistemazione prodotti e scaffali",
-          "Manutenzione aree verdi",
-          "Macchinari per taglio erba",
-          "Affidabilità e puntualità",
-          "Adattabilità e lavoro di squadra"
+          "Operazioni di magazzino",
+          "Picking e packing",
+          "Movimentazione merci",
+          "Organizzazione stock",
+          "Uso scanner",
+          "Carrello elevatore",
+          "Competenze informatiche",
+          "Microsoft Office",
+          "Apprendimento rapido",
+          "Lavoro di squadra",
+          "Gestione del tempo",
+          "Puntualità",
+          "Disciplina",
+          "Flessibilità",
+          "Resistenza fisica",
+          "Affidabilità"
         ],
         languages:[
           { label:"Arabo", level:"Madrelingua" },
-          { label:"Inglese", level:"Intermedio" },
-          { label:"Italiano", level:"A2" }
+          { label:"Italiano", level:"A2" },
+          { label:"Inglese", level:"Intermedio / Buono" }
         ],
         education:[
           {
-            title:"Diploma di Maturità in Scienze Sperimentali",
-            sub:"Istituto “Bir Anzarane” (Marocco) • Giugno 2021",
-            bullets:[]
-          },
-          {
-            title:"Dichiarazione di Valore",
-            sub:"Consolato Generale d’Italia a Casablanca • 06/03/2025",
-            bullets:[]
+            title:"Diploma di Baccalaureato in Scienze della Vita e della Terra",
+            sub:"2021",
+            bullets:[
+              "Formazione scolastica conclusa con indirizzo scientifico."
+            ]
           }
         ],
-        footer:"Suggerimento: premi il pulsante in alto a destra per cambiare lingua (EN → IT → AR)."
+        footer:"CV aggiornato in linea con la versione professionale del curriculum."
       },
-<!-- ========== PART 4 / 4 ========== -->
+
       ar: {
         meta: { lang:"ar", dir:"rtl", code:"AR" },
         nav: { about:"نبذة", exp:"الخبرات", skills:"المهارات", langs:"اللغات", edu:"التعليم" },
         brand: { tag:"سيرة ذاتية حديثة" },
         hero: {
-          role:"مساعد عمليات ولوجستيات / عامل مستودع",
-          availability:"متاح للعمل",
+          role:"عامل مستودع / لوجستيك / عامل متعدد المهام",
+          availability:"متاح للعمل فورًا",
           about:
-            "عامل عملي وموثوق لديه خبرة في لوجستيات المستودعات، تحميل وتنزيل البضائع وترتيبها، تفريغ وتعبئة رفوف السوبرماركت، صيانة المساحات الخضراء، وأعمال الجبس بورد. متمكن من استخدام الحاسوب وتشغيل الرافعات اليدوية والكهربائية ومعدات قصّ العشب."
+            "عامل موثوق ومتعدد المهارات لديه خبرة في المستودعات واللوجستيك، توصيل الوجبات السريعة، العمل في مجال اللحوم، الدعم في الطباعة، البستنة، وأعمال الجبس بورد. يمتلك مهارات قوية في الحاسوب والتكنولوجيا، سريع التعلّم، مرن، وجاهز للعمل بدوام كامل بعقد مستقر."
         },
         labels: {
           personal:"المعلومات الشخصية",
@@ -810,99 +811,109 @@
         },
         sections: {
           about:{ title:"نبذة", hint:"تعريف سريع" },
-          exp:{ title:"الخبرات", hint:"أبرز الأعمال" },
+          exp:{ title:"الخبرات", hint:"الخبرات الرئيسية" },
           skills:{ title:"المهارات", hint:"نقاط القوة" },
           langs:{ title:"اللغات", hint:"المستويات" },
           edu:{ title:"التعليم", hint:"الدراسة" }
         },
         aboutBox:{
-          headline:"ملتزم، سريع التعلّم، وجاهز للإضافة",
-          sub:"تواصل واضح • تعلّم سريع • روح فريق",
+          headline:"متحمس، موثوق، وجاهز للتطور مهنيًا",
+          sub:"تعلّم سريع • عمل جماعي • مرونة",
           bullets:[
-            "خبرة في التحميل والتنزيل وتنظيم المخزون ودعم عمليات المستودع اليومية.",
-            "القدرة على تشغيل الرافعات الكهربائية واليدوية ومعدات مناولة البضائع حسب الحاجة.",
-            "حرص على السلامة وملاءمة للعمل البدني مع التزام وانضباط.",
-            "دقيق في المواعيد وموثوق، ووثائقي القانونية في إيطاليا منتظمة."
+            "خبرة في عمليات المستودع، مناولة البضائع، التجهيز والتغليف وتنظيم المخزون.",
+            "عمل في Amazon Italia Logistica واكتسب خبرة عملية في استخدام تقنيات وأجهزة المسح داخل المستودع.",
+            "لديه خبرة أيضًا في توصيل الوجبات السريعة، والجزارة، والبستنة، والدعم في الطباعة، وأعمال الجبس بورد.",
+            "مصرح له قانونيًا بالعمل في إيطاليا، متاح فورًا، ومستعد أيضًا للانتقال بما في ذلك روما."
           ]
         },
         experience:[
           {
+            title:"عامل عمليات مستودع — Amazon Italia Logistica",
+            sub:"Adecco Italia Spa • 18/11/2025 – 18/04/2026",
+            bullets:[
+              "استلام وفحص المنتجات الواردة.",
+              "تخزين وسحب وتغليف وتحضير البضائع للشحن.",
+              "استخدام تقنيات متقدمة وأجهزة المسح الخاصة بالمستودع.",
+              "الالتزام الصارم بإجراءات السلامة والجودة."
+            ]
+          },
+          {
+            title:"عامل توصيل وجبات سريعة (دوام جزئي)",
+            sub:"العمل الحالي",
+            bullets:[
+              "توصيل الطلبات بكفاءة وفي الوقت المحدد.",
+              "إدارة المسارات والتعامل مع الزبائن بموثوقية ودقة.",
+              "القدرة على العمل تحت الضغط مع الحفاظ على جودة الخدمة."
+            ]
+          },
+          {
             title:"عامل مستودع",
-            sub:"تحميل/تنزيل • تنظيم المنتجات • دعم المخزون",
+            sub:"خبرة عامة في دعم المستودعات",
             bullets:[
-              "تنفيذ عمليات تحميل وتنزيل البضائع ونقلها داخل المستودع بأمان.",
-              "ترتيب المنتجات والمحافظة على التنظيم داخل مناطق التخزين.",
-              "استخدام معدات المناولة والرافعات الكهربائية واليدوية وفق متطلبات العمل."
+              "المساعدة في التحميل والتنزيل وتنظيم ومناولة البضائع.",
+              "الحفاظ على النظام والكفاءة في مناطق التخزين.",
+              "العمل في بيئات تتطلب مجهودًا بدنيًا بانضباط وثبات."
             ]
           },
           {
-            title:"عامل مسلخ (مصنع تجهيز اللحوم)",
-            sub:"تجهيز • نظافة وسلامة",
+            title:"دعم عملي في مجال الجزارة",
+            sub:"روما • سنة واحدة",
             bullets:[
-              "العمل في تجهيز الذبائح لصالح شركة متخصصة في تصدير اللحوم.",
-              "اتباع إجراءات النظافة والسلامة وسير العمل لضمان الجودة."
+              "خبرة في قطاع الجزارة مع مهام دعم عملي.",
+              "تنظيم وإدارة اللحوم داخل بيئة مبردة.",
+              "المساعدة في الأعمال اليومية مع احترام قواعد النظافة."
             ]
           },
           {
-            title:"عامل حدائق وصيانة مساحات خضراء",
-            sub:"عناية بالحدائق • معدات قصّ العشب",
+            title:"خبرات عملية أخرى",
+            sub:"خبرة في عدة مجالات",
             bullets:[
-              "صيانة المساحات الخضراء وتنفيذ أعمال العناية الروتينية في الهواء الطلق.",
-              "تشغيل معدات قصّ العشب وأدوات الصيانة الأساسية."
-            ]
-          },
-          {
-            title:"مساعد تفريغ بضائع وترتيب رفوف (سوبرماركت)",
-            sub:"تفريغ الشاحنات • ترتيب • رفوف",
-            bullets:[
-              "تفريغ الشاحنات ونقل البضائع إلى المخزن ومنطقة العرض.",
-              "ترتيب المنتجات على الرفوف ودعم عملية إعادة التعبئة."
-            ]
-          },
-          {
-            title:"عامل جبس بورد (Drywall)",
-            sub:"لمدة 3 أشهر لدى Monopoli Monitor",
-            bullets:[
-              "تركيب وإنهاء هياكل الجبس بورد مع دقة في التفاصيل.",
-              "المساعدة في أعمال التركيب والتشطيب وفق متطلبات الموقع."
+              "البستنة وصيانة المساحات الخضراء.",
+              "أعمال الجبس والجبس بورد والدعم اليدوي العملي.",
+              "الدعم في الطباعة / النسخ.",
+              "خبرة في قيادة الرافعة الشوكية."
             ]
           }
         ],
         skillsChips:[
-          "إجادة استخدام الحاسوب",
-          "رافعات كهربائية ويدوية / معدات مناولة",
-          "تحميل وتنزيل البضائع",
-          "تنظيم المخزون وترتيب الرفوف",
-          "صيانة المساحات الخضراء",
-          "تشغيل معدات قصّ العشب",
-          "الالتزام بالمواعيد والموثوقية",
-          "العمل ضمن فريق والتكيّف"
+          "عمليات المستودعات",
+          "التجهيز والتغليف",
+          "مناولة البضائع",
+          "تنظيم المخزون",
+          "استخدام الماسح",
+          "الرافعة الشوكية",
+          "مهارات الحاسوب",
+          "Microsoft Office",
+          "سرعة التعلّم",
+          "العمل الجماعي",
+          "إدارة الوقت",
+          "الالتزام بالمواعيد",
+          "الانضباط",
+          "المرونة",
+          "القدرة البدنية",
+          "الموثوقية"
         ],
         languages:[
           { label:"العربية", level:"اللغة الأم" },
-          { label:"الإنجليزية", level:"متوسط" },
-          { label:"الإيطالية", level:"A2" }
+          { label:"الإيطالية", level:"A2" },
+          { label:"الإنجليزية", level:"متوسط / جيد" }
         ],
         education:[
           {
-            title:"شهادة البكالوريا — علوم تجريبية",
-            sub:"معهد “Bir Anzarane” (المغرب) • يونيو 2021",
-            bullets:[]
-          },
-          {
-            title:"تصريح معادلة/قيمة الشهادة (Declaration of Value)",
-            sub:"القنصلية العامة لإيطاليا في الدار البيضاء • 06/03/2025",
-            bullets:[]
+            title:"بكالوريا في علوم الحياة والأرض",
+            sub:"2021",
+            bullets:[
+              "إتمام الدراسة الثانوية في المسار العلمي."
+            ]
           }
         ],
-        footer:"ملاحظة: اضغط زر الأعلى يمينًا لتغيير اللغة بالترتيب (EN → IT → AR)."
+        footer:"تم تحديث الصفحة لتطابق السيرة الذاتية الحالية."
       }
     };
 
-    const ORDER = ["en","it","ar"];
+    const ORDER = ["it","en","ar"];
     let langIndex = 0;
 
-    // === Helpers ===
     function el(tag, cls, text){
       const n = document.createElement(tag);
       if(cls) n.className = cls;
@@ -968,7 +979,7 @@
       const root = document.getElementById("expList");
       root.innerHTML = "";
 
-      t.experience.forEach((x, idx)=>{
+      t.experience.forEach((x)=>{
         const card = el("article","xp reveal");
         const head = el("div","xphead");
         const left = el("div","");
@@ -1024,24 +1035,20 @@
     }
 
     function setText(t){
-      // Brand + hero
       document.getElementById("brandName").textContent = PERSON.fullName;
       document.getElementById("brandTag").textContent = t.brand.tag;
 
-      document.getElementById("name").textContent = PERSON.fullName;
       document.getElementById("name").textContent = PERSON.fullName;
       document.getElementById("role").textContent = t.hero.role;
       document.getElementById("availability").textContent = t.hero.availability;
       document.getElementById("aboutText").textContent = t.hero.about;
 
-      // Nav
       document.getElementById("navAbout").textContent = t.nav.about;
       document.getElementById("navExp").textContent = t.nav.exp;
       document.getElementById("navSkills").textContent = t.nav.skills;
       document.getElementById("navLangs").textContent = t.nav.langs;
       document.getElementById("navEdu").textContent = t.nav.edu;
 
-      // Sections
       document.getElementById("secAbout").textContent = t.sections.about.title;
       document.getElementById("secAboutHint").textContent = t.sections.about.hint;
 
@@ -1059,7 +1066,6 @@
 
       document.getElementById("footerNote").textContent = t.footer;
 
-      // Build blocks
       buildPersonalInfo(t);
       buildAbout(t);
       buildExperience(t);
@@ -1067,11 +1073,9 @@
       buildLanguages(t);
       buildEducation(t);
 
-      // Re-run reveal observer for newly built nodes
       setupReveals(true);
     }
 
-    // === Reveal on scroll ===
     let revealObserver;
     function setupReveals(rebuild=false){
       if(revealObserver && rebuild){
@@ -1095,12 +1099,10 @@
       });
     }
 
-    // === Language switch ===
     function setLanguage(code){
       const t = I18N[code];
       setDocLang(t.meta);
       setText(t);
-      // small micro-anim
       const btn = document.getElementById("langBtn");
       btn.animate(
         [{transform:"translateY(-1px) scale(1.03)"},{transform:"translateY(0) scale(1)"}],
@@ -1113,7 +1115,6 @@
       setLanguage(ORDER[langIndex]);
     });
 
-    // Keyboard: Ctrl+L cycles languages (optional "secret")
     window.addEventListener("keydown", (e)=>{
       if(e.ctrlKey && (e.key === "l" || e.key === "L")){
         e.preventDefault();
@@ -1122,9 +1123,8 @@
       }
     });
 
-    // Init
     setupReveals();
-    setLanguage("en"); // default EN
+    setLanguage("it");
   </script>
 </body>
 </html>
