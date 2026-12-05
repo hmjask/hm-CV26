@@ -196,6 +196,7 @@ main, section[id] { scroll-margin-block-start: calc(var(--topbar-height) + 18px)
 .brand-name { font: 700 15px/1.2 var(--display-font); }
 .section-nav { display: grid; gap: 6px; margin-block-start: 20px; }
 .section-link {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -204,15 +205,22 @@ main, section[id] { scroll-margin-block-start: calc(var(--topbar-height) + 18px)
   border-radius: 8px;
   border: 1px solid transparent;
   font-weight: 700;
-  transition: background-color 120ms ease-out, border-color 120ms ease-out;
 }
 .section-link .icon { width: 18px; height: 18px; }
 .section-link:hover { border-color: var(--border); }
 .section-link[aria-current] {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.section-link[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 3px;
+  inset-block: 9px;
+  inline-size: 4px;
   background: var(--accent);
-  color: var(--accent-ink);
-  border: 2px solid var(--accent-ink);
-  box-shadow: var(--shadow);
+  border-radius: 999px;
+  pointer-events: none;
 }
 
 .skip-link { position: fixed; inset-block-start: 8px; inset-inline-start: 8px; z-index: 8; }
@@ -501,7 +509,6 @@ h3 { font-size: 16px; font-weight: 700; line-height: 1.4; }
     white-space: nowrap;
   }
   .sidebar .brand, .sidebar .section-link { justify-content: center; }
-  .sidebar .section-link { position: relative; }
   .sidebar .section-link:is(:hover, :focus-visible) span {
     inset-inline-start: calc(100% + 10px);
     z-index: 1;
@@ -569,48 +576,28 @@ h3 { font-size: 16px; font-weight: 700; line-height: 1.4; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .section-enter:not(:focus-within) {
-    animation: section-entry 420ms cubic-bezier(.2, .75, .25, 1) var(--entry-delay, 0ms) backwards;
-  }
-  @keyframes section-entry {
-    from { opacity: .46; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .section-arrived { position: relative; }
-  .section-arrived::after {
-    content: "";
-    position: absolute;
-    inset-inline-start: 0;
-    inset-block-end: -3px;
-    inline-size: min(72px, 100%);
-    block-size: 3px;
-    border-radius: 999px;
-    background: var(--accent, var(--cyan));
-    transform-origin: left center;
-    animation: section-arrival 640ms ease-out both;
-    pointer-events: none;
-  }
-  :dir(rtl).section-arrived::after { transform-origin: right center; }
-  @keyframes section-arrival {
-    from { opacity: 0; transform: scaleX(.24); }
-    34% { opacity: 1; transform: scaleX(1); }
-    68% { opacity: 1; }
-    to { opacity: 0; transform: scaleX(1); }
-  }
-  .theme-control[open] .theme-options { animation: theme-options-in 180ms ease-out; }
-  @keyframes theme-options-in {
-    from { opacity: 0; transform: translateY(-4px); }
+  @supports (animation-timeline: scroll(root block)) {
+    .topbar::after {
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes reading-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
   }
 
-  @supports (animation-timeline: view()) {
+  @supports (view-timeline-name: --monogram-view) {
     .monogram { view-timeline-name: --monogram-view; }
-    .monogram-grid {
-      animation: monogram-exit linear both;
+    .monogram-grid { perspective: 700px; }
+    .monogram span {
+      animation: monogram-tilt cubic-bezier(.25, .48, .55, 1) both;
       animation-timeline: --monogram-view;
-      animation-range: exit 0% exit 100%;
+      animation-range: cover 28% exit 84%;
     }
-    @keyframes monogram-exit {
-      to { transform: translateY(28px); }
+    @keyframes monogram-tilt {
+      from { transform: rotateX(8deg) rotateY(-12deg) rotateZ(-9deg); }
+      to { transform: rotateX(-7deg) rotateY(12deg) rotateZ(-5deg); }
     }
   }
 }
