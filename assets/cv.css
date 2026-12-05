@@ -603,9 +603,10 @@ h3 { font-size: 16px; font-weight: 700; line-height: 1.4; }
   }
 
   @supports (animation-timeline: view()) {
+    .monogram { view-timeline-name: --monogram-view; }
     .monogram-grid {
       animation: monogram-exit linear both;
-      animation-timeline: view();
+      animation-timeline: --monogram-view;
       animation-range: exit 0% exit 100%;
     }
     @keyframes monogram-exit {
