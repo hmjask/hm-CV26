@@ -1,7 +1,15 @@
 // Run with Node.js. The generated pages are committed and served directly by GitHub Pages.
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { PERSON, I18N } = require('./cv-data.cjs');
+
+const assetPaths = Object.fromEntries(['cv.css', 'cv.js'].map(file => {
+  const asset = `assets/${file}`;
+  const bytes = fs.readFileSync(path.resolve(__dirname, '..', asset));
+  const version = createHash('sha256').update(bytes).digest('hex').slice(0, 10);
+  return [file, `${asset}?v=${version}`];
+}));
 
 const site = 'https://hmjask.github.io/hm-CV26/';
 const routes = { it: '', en: 'en/', ar: 'ar/' };
@@ -134,8 +142,8 @@ function render(code) {
   ${languageCodes.map(language => `<link rel="alternate" hreflang="${language}" href="${site}${routes[language]}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${site}">
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/mark.svg">
-  <script src="${prefix}assets/cv.js"></script>
-  <link rel="stylesheet" href="${prefix}assets/cv.css">
+  <script src="${prefix}${assetPaths['cv.js']}"></script>
+  <link rel="stylesheet" href="${prefix}${assetPaths['cv.css']}">
   <noscript><style>.js-only{display:none!important}@media(max-width:767px){.sidebar{display:block!important}.sidebar .brand{display:none}.sidebar .section-nav{display:flex;flex-wrap:wrap}}</style></noscript>
 </head>
 <body>

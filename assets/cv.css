@@ -143,6 +143,18 @@ main, section[id] { scroll-margin-block-start: calc(var(--topbar-height) + 18px)
   background: var(--canvas);
   border-block-end: 1px solid var(--subtle-border);
 }
+.topbar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 3px;
+  background: var(--focus);
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+:dir(rtl) .topbar::after { transform-origin: right center; }
 .site-label {
   display: flex;
   align-items: center;
@@ -555,6 +567,53 @@ h3 { font-size: 16px; font-weight: 700; line-height: 1.4; }
   .site-label { display: none; }
   .topbar { padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .section-enter:not(:focus-within) {
+    animation: section-entry 420ms cubic-bezier(.2, .75, .25, 1) var(--entry-delay, 0ms) backwards;
+  }
+  @keyframes section-entry {
+    from { opacity: .46; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section-arrived { position: relative; }
+  .section-arrived::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: -3px;
+    inline-size: min(72px, 100%);
+    block-size: 3px;
+    border-radius: 999px;
+    background: var(--accent, var(--cyan));
+    transform-origin: left center;
+    animation: section-arrival 640ms ease-out both;
+    pointer-events: none;
+  }
+  :dir(rtl).section-arrived::after { transform-origin: right center; }
+  @keyframes section-arrival {
+    from { opacity: 0; transform: scaleX(.24); }
+    34% { opacity: 1; transform: scaleX(1); }
+    68% { opacity: 1; }
+    to { opacity: 0; transform: scaleX(1); }
+  }
+  .theme-control[open] .theme-options { animation: theme-options-in 180ms ease-out; }
+  @keyframes theme-options-in {
+    from { opacity: 0; transform: translateY(-4px); }
+  }
+
+  @supports (animation-timeline: view()) {
+    .monogram-grid {
+      animation: monogram-exit linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes monogram-exit {
+      to { transform: translateY(28px); }
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
