@@ -76,19 +76,38 @@
     const mobileLinks = [...mobileMenu.querySelectorAll('.section-link')];
     const sections = desktopLinks.map(link => document.querySelector(link.hash));
     const topbar = document.querySelector('.topbar');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let activeSection = -1;
     let pending = false;
+    let destination;
+
+    function highlightDestination(top, limit, atEnd) {
+      if (!destination) return;
+      if (reducedMotion.matches || performance.now() > destination.expires) {
+        destination = undefined;
+      } else if (top >= 0 && (top <= limit || (atEnd && top < window.innerHeight))) {
+        destination.target.querySelector('h1, h2')?.classList.add('section-arrived');
+        destination = undefined;
+      }
+    }
 
     function updateNavigation() {
       pending = false;
       const limit = topbar.getBoundingClientRect().bottom + 28;
       const positions = sections.map(section => section.getBoundingClientRect().top);
-      const atEnd = root.scrollHeight - window.scrollY <= window.innerHeight + 2;
+      const destinationTop = destination?.target.getBoundingClientRect().top;
+      const scrollRange = root.scrollHeight - window.innerHeight;
+      const scrollY = window.scrollY;
+      const atEnd = scrollRange > 0 && scrollRange - scrollY <= 2;
       const current = atEnd ? sections.length - 1 : positions.findLastIndex(top => top <= limit);
       const linked = desktopLinks.findIndex(link => link.hash === window.location.hash);
       const linkedAtAnchor = linked !== -1 && positions[linked] >= 0
         && (positions[linked] <= limit || (atEnd && positions[linked] < window.innerHeight));
       const next = linkedAtAnchor ? linked : Math.max(0, current);
+      const progress = scrollRange > 0 ? Math.max(0, Math.min(1, scrollY / scrollRange)) : 0;
+      topbar.style.setProperty('--reading-progress', progress);
+      highlightDestination(destinationTop, limit, atEnd);
+
       if (next === activeSection) return;
       for (const links of [desktopLinks, mobileLinks]) {
         links[activeSection]?.removeAttribute('aria-current');
@@ -101,6 +120,47 @@
       if (!pending) {
         pending = true;
         requestAnimationFrame(updateNavigation);
+      }
+    }
+
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || link.hash === '#main' || reducedMotion.matches || event.defaultPrevented
+        || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      destination = { target, expires: performance.now() + 1800 };
+      scheduleNavigation();
+    });
+
+    function finishMotion(event) {
+      if (event.animationName === 'section-arrival') event.target.classList.remove('section-arrived');
+      if (event.animationName === 'section-entry') {
+        event.target.classList.remove('section-enter');
+        scheduleNavigation();
+      }
+    }
+
+    document.addEventListener('animationend', finishMotion);
+    document.addEventListener('animationcancel', finishMotion);
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, observer) => {
+        let revealed = 0;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          if (reducedMotion.matches || entry.target.contains(document.activeElement)) continue;
+          entry.target.style.setProperty('--entry-delay', `${Math.min(revealed++, 2) * 55}ms`);
+          entry.target.classList.add('section-enter');
+        }
+      }, { rootMargin: '0px 0px -24px 0px' });
+
+      const panels = document.querySelectorAll(
+        '.profile-details > .card, .experience > .section-head, .experience-card, .qualifications > .card'
+      );
+      for (const panel of panels) {
+        if (panel.getBoundingClientRect().top >= window.innerHeight) observer.observe(panel);
       }
     }
 
